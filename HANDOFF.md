@@ -1,0 +1,195 @@
+# Handoff: CHUEN · Home (pirámide con animación de escritura)
+
+Archivos: `index.html`, `css/styles.css` (home), `css/site.css` + `js/site.js` (encabezado y menú compartidos),
+`js/typing.js` (animación). HTML, CSS y JS sin frameworks.
+Local: `http://localhost/Chuen_v1/` (XAMPP).
+
+## Resumen
+
+El home cuenta la historia de CHUEN en forma de pirámide (fuente: `Piramide_Texto_Chuen_Home.pdf`).
+Como en el video de identidad, las palabras azules están visibles desde el primer cuadro y el texto negro
+se escribe letra por letra alrededor de ellas hasta completar la pirámide.
+
+**Regla principal:** la pirámide se ve igual en móvil, tableta y escritorio. Los saltos de línea nunca
+cambian: solo cambia la escala.
+
+## Layout
+
+```
+┌──────────────────────────────────────────┐
+│ CHUEN®                       f  ◎   ≡    │  header sticky: logo izq.; redes y hamburguesa der.
+│──────────────────────────────────────────│  separador hairline (rgba taupe 28 %)
+│                  ──                      │  .intro (escala junto con la pirámide)
+│        A   N E W   C H A P T E R         │
+│          2 0 1 1  ──  2 0 2 6            │
+│         Matter becomes meaning           │
+│                                          │
+│            Había una vez un              │
+│          mono llamado CHUEN              │  main: pirámide centrada,
+│                 …                        │  17 líneas fijas
+│  llegar a una forma definitiva, sino…    │
+│              ¿y después?                 │
+│      ART, SPACES, OBJECTS, STORIES       │  coda (aparece al terminar)
+│                                          │
+│  Copyright © 2026 CHUEN …                │  footer: solo copyright
+└──────────────────────────────────────────┘
+
+Menú (hamburguesa), pantalla completa:
+┌──────────────────────────────────────────┐
+│ CHUEN®                            ✕      │
+│──────────────────────────────────────────│
+│             Holasoychuen                 │
+│              Espacios                    │  6 secciones, serif 500
+│               Objetos                    │
+│              Historias                   │
+│                 Arte                     │
+│                Tienda                    │
+│                                          │
+│                f    ◎                    │  redes
+└──────────────────────────────────────────┘
+```
+
+## Componente compartido (encabezado, menú y redes)
+
+Este bloque es **el mismo en todas las páginas y landings**. No se copia ni se modifica por página.
+
+- **Archivos:** `css/site.css` y `js/site.js`. Requieren `css/styles.css` (tokens).
+- **Integración en una página nueva:**
+  1. `<link rel="stylesheet" href="css/styles.css">` y `<link rel="stylesheet" href="css/site.css">`
+  2. `<div data-site-header></div>` justo después de `<body>`
+  3. `<div data-site-social></div>` en el footer (opcional)
+  4. `<script src="js/site.js" defer></script>`
+- **Dónde se cambia el contenido:** solo `SITE` en `js/site.js`: logotipo, secciones (etiqueta y enlace) y redes.
+- **Encabezado:** sticky, fondo `--bg`, separador `border-bottom: 1px solid rgba(107,95,78,.28)`.
+  Logo a la izquierda; a la derecha, iconos de Facebook e Instagram (40 px) y botón de menú, en todos los tamaños.
+- **Menú horizontal de secciones:** bajo la pirámide, generado desde `SITE.sections` en `[data-site-nav]`.
+  En escritorio es una fila con separadores; en móvil, 2 filas de 3. El botón de 44 px tiene la
+  barra de tres líneas y se convierte en X al abrir.
+- **Menú:** pantalla completa, fondo `--bg`, fade de 350 ms. Se cierra con la X, con Esc o al elegir una sección.
+  Al abrir, el foco pasa al primer enlace; al cerrar, regresa al botón. Mientras está abierto, el scroll de la página se bloquea.
+- **Redes:** Facebook e Instagram como SVG en línea (`currentColor`), 44 px de área táctil, abren en pestaña nueva.
+
+- `body`: grid `auto / 1fr / auto` con `min-height: 100svh`. La pirámide queda centrada en el espacio libre.
+- `.pyramid-frame`: `width: min(100%, 60rem)`, `container-type: inline-size`.
+- `.intro` y `.pyramid` comparten `font-size: min(2.55cqi, 2.1svh)`. Todo lo de adentro está en `em`,
+  así que encabezado y pirámide escalan como una sola pieza y sus proporciones nunca cambian.
+  - `2.55cqi`: la línea más larga ocupa ~95 % del ancho del contenedor.
+  - `2.1svh`: tope por altura para que todo quepa sin scroll (verificado en 1280×800).
+
+### Encabezado (`.intro`), relativo al tamaño base
+
+| Elemento | Estilo |
+|---|---|
+| Filete superior | 1.6em × 1px, `--ink` |
+| "A new chapter" (`h1.chapter`) | serif 500, 1.6em, mayúsculas, tracking 0.42em, `--ink` |
+| "2011 —— 2026" (`.years`) | serif 500, 1.15em, tracking 0.3em, `--ink`; raya de 1.9em × 1px en `--blue` |
+| "Matter becomes meaning" (`.tagline`) | serif itálica 400, 1.75em, `--taupe` |
+| Separación con la pirámide | 1.6em |
+
+El encabezado es fijo: no se escribe con la animación.
+- `.l` (cada línea): `display: block; white-space: nowrap`. **Nunca quitar el `nowrap`**: es lo que mantiene la forma.
+
+## Tokens
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--bg` | `#E3DACD` | Fondo crema |
+| `--ink` | `#1F1A12` | Texto de la pirámide, logo, nav |
+| `--blue` | `#005472` | Palabras clave, verbos, cursor, coda, hover, foco |
+| `--taupe` | `#6B5F4E` | Tagline, separadores, copyright |
+| `--serif` | Cormorant Garamond 500 | Logo y palabras clave (CHUEN, ESPACIOS, OBJETOS, ARTE, HISTORIAS) |
+| `--sans` | Hanken Grotesk 300–600 | Cuerpo de la pirámide, verbos (600), footer |
+| `--pad` | `clamp(1.25rem, 4vw, 3rem)` | Margen lateral de header y footer |
+| `--pyr-max` | `60rem` | Ancho máximo de la pirámide |
+
+### Escala dentro de la pirámide (relativa al tamaño base)
+
+| Clase | Tamaño | Tracking | Líneas |
+|---|---|---|---|
+| `.l` | 1em | 0.035em | normal |
+| `.l--s` | 0.8em | 0.01em | "mono llamado…", "podría convertirse…" |
+| `.l--m` | 0.9em | 0.035em | "inesperadas…", "pasaron quince años…" |
+| `.l--wide` | 1em | 0.07em | "Había una vez un", "que una forma también…" |
+| `.l--gap` | +0.6em arriba | — | inicio de cada bloque |
+| `.kw` | 1.38em (1.25em en `.l--s`) serif 500 azul | 0.02em (ARTE 0.14em) | palabras clave |
+| `.vb` | 1em sans 600 azul | 0.03em | imaginar, construir, crear, contar |
+
+Interlineado de la pirámide: 1.32.
+
+## Medidas reales verificadas
+
+| Viewport | Tamaño base | Línea más larga / contenedor | ¿Cabe sin scroll? |
+|---|---|---|---|
+| Móvil 375×812 | 9.1 px | 343 / 357 px | Sí |
+| Tableta 768×1024 | 18.6 px | 703 / 730 px | Sí |
+| Escritorio 1280×800 | 16.8 px (manda el tope por altura) | — | Sí |
+
+## Contenido
+
+- El texto de la pirámide vive en el arreglo `LINES` de `js/typing.js`. Cada línea es un arreglo de segmentos
+  `[texto, tipo]`: sin tipo se escribe, `"kw"` es palabra clave serif, `"vb"` es verbo en negritas.
+- Para cambiar un salto de línea se edita `LINES`, nunca el CSS.
+- Si se agrega texto, verificar que la línea más larga no pase de ~80 caracteres o desbordará en móvil.
+  Si hace falta, bajar `2.55cqi`.
+- Ortografía y mayúsculas siguen el PDF ("Había", "Primero creó", "Chuen" en minúscula en la línea 14).
+
+## Estados e interacción
+
+| Elemento | Estado | Comportamiento |
+|---|---|---|
+| Pirámide | Carga | Espera a `document.fonts.ready` + 700 ms y empieza a escribir |
+| Pirámide | Escribiendo | 26–48 ms por letra; +180 ms en `, .`; +320 ms en `: ?`; +260 ms al final de línea. Duración total ≈ 35–40 s |
+| Pirámide | Clic / toque / Enter / Esc | Completa el texto al instante |
+| Pirámide | Terminada | Texto completo y coda visibles; se queda `HOLD_MS` = 12 s |
+| Pirámide | Bucle | Las letras negras se desvanecen en `FADE_MS` = 1.6 s (solo en el reinicio, clase `is-resetting`), espera `RESTART_MS` = 0.9 s y vuelve a escribir. Se repite siempre |
+| Pirámide | Reduced motion | Texto completo fijo, sin bucle ni cursor |
+| Letras pendientes | — | `opacity: 0`: ya ocupan su lugar, por eso la pirámide no salta |
+| Menú (hamburguesa) | Abrir / cerrar | Barras → X, fade de 350 ms |
+| Enlaces del menú | Hover / foco | Texto en `--blue`, 200 ms |
+| Redes | Hover / foco | Color en `--blue`, 200 ms |
+| Links | Foco | Contorno 2 px `--blue`, separación 3 px |
+
+## Responsive
+
+| Breakpoint | Cambios |
+|---|---|
+| Todos | Encabezado idéntico: logo a la izquierda, hamburguesa a la derecha |
+| Todos | El menú es pantalla completa con las mismas secciones |
+| Todos | La pirámide no cambia: solo escala |
+
+## Movimiento
+
+| Elemento | Disparador | Animación | Duración | Easing |
+|---|---|---|---|---|
+| Letras | Carga | `opacity 0 → 1` por letra | ver tabla de ritmo | instantáneo |
+| Cursor | Mientras escribe | Barra azul que parpadea | 1 s | `steps(1)` |
+| Coda | Fin | Fade in | 1.2 s | ease |
+
+`prefers-reduced-motion: reduce` muestra todo completo, sin cursor ni fades.
+
+## Casos límite
+
+- **Sin JS:** `<noscript>` muestra el texto completo como párrafo centrado.
+- **Fuentes lentas:** la escritura espera a las fuentes para que la forma no cambie a medio camino.
+- **Pantallas muy bajas (ej. 1366×650):** manda el tope `2.1svh` y todo se reduce en proporción.
+- **Móvil:** el texto base mide ~9 px. Es el costo de mantener la forma idéntica; se puede ampliar con pellizco.
+
+## Accesibilidad
+
+- El texto completo está en un `<p class="sr-only">`; la pirámide visual lleva `aria-hidden="true"`
+  para que el lector de pantalla no lea letra por letra.
+- Enlace "Ir al contenido" visible al recibir foco.
+- Orden de foco: logo → redes del header (Facebook, Instagram) → botón de menú → (al abrir) 6 secciones y redes → menú horizontal bajo la pirámide → footer.
+- Botón de menú: `aria-expanded`, `aria-controls="site-menu"` y `aria-label` que cambia entre "Abrir menú" y "Cerrar menú".
+- Menú cerrado con `visibility: hidden`: sus enlaces no reciben foco.
+- Redes con `aria-label` ("Facebook", "Instagram"); el SVG es `aria-hidden`.
+- Contraste: `--ink` y `--blue` sobre `--bg` pasan AA. `--taupe` (#6B5F4E) sobre crema da 4.49:1: se queda justo abajo del 4.5:1 de AA en texto chico (copyright). Para pasar habría que oscurecerlo un poco (ej. #665A49); falta que la marca lo apruebe.
+- `lang="en"` en las frases en inglés (tagline y coda).
+
+## Pendientes
+
+1. Logo en SVG (hoy es tipográfico, en Cormorant).
+2. Ilustración del mono que aparece al final del video, con la cola azul que baja por los escalones. Se necesita en SVG.
+3. Tipografías reales de la marca y su licencia. Hoy se usan las aproximaciones de `DESIGN.md`.
+4. Destinos de la navegación: Holasoychuen, Espacios, Objetos, Historias, Arte, Tienda (hoy son anclas `#`).
+5. URLs de Facebook e Instagram: hoy son `https://www.facebook.com/` y `https://www.instagram.com/` genéricas. Cambiar en `SITE.social` de `js/site.js`.

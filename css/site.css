@@ -1,0 +1,237 @@
+/* =========================================================
+   CHUEN · Componente compartido: encabezado, menú y redes
+   Igual en todas las páginas y landings. Requiere css/styles.css
+   (tokens) y js/site.js. No editar por página: cambia SITE en site.js.
+   ========================================================= */
+
+/* ---------- Encabezado ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.85rem, 2.2vw, 1.4rem) var(--pad);
+  background: var(--bg);
+  /* separador sutil: marca dónde termina el encabezado */
+  border-bottom: 1px solid rgba(107, 95, 78, 0.28);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1;
+}
+.brand__word {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  letter-spacing: 0.01em;
+}
+.brand__reg {
+  font-family: var(--sans);
+  font-size: 0.24em;
+  vertical-align: 0.15em;
+  margin-left: 0.15em;
+}
+
+/* ---------- Botón de menú (hamburguesa → X) ---------- */
+.menu-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;         /* área táctil de 44 px sin mover el borde visual */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu-toggle__bars,
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform .35s ease, top .35s ease, background-color .2s ease;
+}
+.menu-toggle__bars {
+  top: 50%;
+  margin-top: -0.75px;
+}
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  content: "";
+  left: 0;
+  right: 0;
+}
+.menu-toggle__bars::before { top: -7px; }
+.menu-toggle__bars::after  { top: 7px; }
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars { background-color: transparent; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Menú (una sola pantalla de navegación) ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 6.5rem var(--pad) 3rem;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;          /* fuera de foco y de lectura cuando está cerrado */
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.menu.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+body.menu-open { overflow: hidden; }
+
+.menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(0.8rem, 2.6vh, 1.5rem);
+  text-align: center;
+}
+.menu__list a {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 4.6vw, 2.6rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.menu__list a:hover,
+.menu__list a:focus-visible { color: var(--blue); }
+
+.menu__social {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: clamp(2rem, 6vh, 3.5rem);
+}
+
+/* ---------- Iconos de redes (encabezado de menú y footer) ---------- */
+.menu__social-link,
+.site-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--taupe);
+  transition: color .2s ease;
+}
+.menu__social-link:hover,
+.menu__social-link:focus-visible,
+.site-social__link:hover,
+.site-social__link:focus-visible { color: var(--blue); }
+.menu__social-link svg { width: 24px; height: 24px; }
+
+.site-social {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+}
+.site-social__link svg { width: 20px; height: 20px; }
+
+/* ---------- Redes en el encabezado, junto a la hamburguesa ---------- */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.header-social {
+  display: flex;
+  align-items: center;
+}
+.header-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink);
+  transition: color .2s ease;
+}
+.header-social__link svg { width: 20px; height: 20px; }
+.header-social__link:hover,
+.header-social__link:focus-visible { color: var(--blue); }
+
+/* ---------- Menú horizontal de secciones (bajo la pirámide) ---------- */
+.site-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.35rem;
+  font-size: clamp(0.62rem, 1.1vw, 0.74rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.site-nav__list li { display: flex; align-items: center; }
+.site-nav__list li + li::before {
+  content: "";
+  width: 1px;
+  height: 0.9em;
+  margin: 0 clamp(0.6rem, 1.4vw, 1rem);
+  background: var(--taupe);
+}
+.site-nav__list a {
+  padding: 0.35rem 0;          /* área táctil */
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+}
+.site-nav__list a:hover,
+.site-nav__list a:focus-visible { color: var(--blue); border-color: var(--blue); }
+
+@media (max-width: 600px) {
+  .site-nav__list {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-items: center;
+    column-gap: 1.6rem;
+    row-gap: 0;
+  }
+  .site-nav__list li + li::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__list a,
+  .header-social__link,
+  .menu,
+  .menu-toggle__bars,
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after,
+  .menu__list a,
+  .menu__social-link,
+  .site-social__link { transition: none; }
+}

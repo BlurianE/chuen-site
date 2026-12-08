@@ -1,0 +1,220 @@
+/* =========================================================
+   CHUEN · Home
+   Tokens: DESIGN.md (video de identidad + lineamientos)
+   ========================================================= */
+:root {
+  --bg:    #e3dacd;  /* crema del video */
+  --ink:   #1f1a12;  /* negro cálido */
+  --blue:  #005472;  /* azul de marca: palabras clave */
+  --taupe: #6b5f4e;  /* gris-café: frases secundarias */
+
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans:  "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --pad: clamp(1.25rem, 4vw, 3rem);
+
+  /* Pirámide: un solo tamaño base que escala con el ancho disponible
+     (y con la altura en pantallas bajas). Las líneas nunca se rompen,
+     así la forma es idéntica en móvil, tableta y escritorio. */
+  --pyr-max: 60rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: var(--pad); top: -3rem;
+  background: var(--ink); color: var(--bg);
+  padding: .5rem .9rem; font-size: .85rem; text-decoration: none; z-index: 10;
+}
+.skip:focus { top: .75rem; }
+
+/* ---------- Escenario ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vh, 2.5rem) clamp(0.5rem, 2.5vw, 3rem);
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.pyramid-frame {
+  width: min(100%, var(--pyr-max));
+  container-type: inline-size;
+}
+
+/* Un solo tamaño base para encabezado y pirámide: así las proporciones
+   entre ambos son idénticas en cualquier pantalla.
+   2.55cqi: la línea más larga ocupa ~95% del ancho.
+   El tope por altura evita que se salga en laptops bajas. */
+.intro,
+.pyramid {
+  font-size: min(2.55cqi, 2.1svh);
+}
+
+/* ---------- Encabezado: A new chapter / años / tagline ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1.6em;
+  white-space: nowrap;
+}
+.intro::before {               /* filete corto sobre el título, como en el video */
+  content: "";
+  width: 1.6em;
+  height: 1px;
+  margin-bottom: 0.9em;
+  background: var(--ink);
+}
+.chapter {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.6em;
+  line-height: 1.1;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;       /* compensa el tracking final para centrar */
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.years {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin: 0.35em 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.15em;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  color: var(--ink);
+}
+.years__rule {
+  width: 1.9em;
+  height: 1px;
+  background: var(--blue);
+}
+.tagline {
+  margin: 0.15em 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.75em;
+  line-height: 1.2;
+  color: var(--taupe);
+}
+
+.pyramid {
+  line-height: 1.32;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 400;
+  cursor: default;
+}
+
+.l {
+  display: block;
+  white-space: nowrap;           /* la forma no cambia nunca */
+  letter-spacing: 0.035em;
+}
+.l--s   { font-size: 0.8em; letter-spacing: 0.01em; }
+.l--m   { font-size: 0.9em; }
+.l--wide{ letter-spacing: 0.07em; }
+.l--gap { margin-top: 0.6em; }
+
+/* Palabras azules: siempre visibles desde el primer cuadro */
+.kw {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.38em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--blue);
+}
+.l--s .kw { font-size: 1.25em; }
+.kw--arte { letter-spacing: 0.14em; }
+
+.vb {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--blue);
+}
+
+/* Letras por escribir: ocupan su lugar pero no se ven */
+.c { opacity: 0; }
+.c.on { opacity: 1; }
+/* Al reiniciar el bucle, las letras negras se desvanecen en vez de desaparecer de golpe.
+   Solo durante el reinicio: al escribir, cada letra aparece al instante. */
+.is-resetting .c { transition: opacity 1.6s ease; }
+
+/* Cursor */
+.c.caret { position: relative; }
+.c.caret::after {
+  content: "";
+  position: absolute;
+  right: -0.08em;
+  top: 0.12em;
+  bottom: 0.08em;
+  width: 0.07em;
+  background: var(--blue);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.coda {
+  margin: 0;
+  font-size: clamp(0.6rem, 1vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.is-done .coda { opacity: 1; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 var(--pad) clamp(1rem, 3vh, 2rem);
+  text-align: center;
+}
+.legal {
+  margin: 0;
+  font-size: clamp(0.6rem, 0.9vw, 0.68rem);
+  letter-spacing: 0.02em;
+  color: var(--taupe);
+}
+
+/* ---------- Ajustes por dispositivo (solo marco, nunca la pirámide) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c { opacity: 1; }
+  .c.caret::after { display: none; }
+  .coda { opacity: 1; transition: none; }
+}
