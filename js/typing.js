@@ -16,7 +16,7 @@
 
   // [texto, tipo] — tipo: undefined = se escribe, "kw" = serif azul, "vb" = verbo azul
   // Cada línea: { cls: clases extra, s: segmentos }
-  var LINES = [
+  var DESK_LINES = [
     { cls: "l--wide", s: [["Había una vez un"]] },
     { cls: "l--s",    s: [["mono llamado "], ["CHUEN", "kw"]] },
     { cls: "",        s: [["que no podía mirar algo"]] },
@@ -41,15 +41,21 @@
     { cls: "l--gap",  s: [["¿y después?"]] }
   ];
 
+  // La página móvil puede definir window.CHUEN_PYRAMID_LINES con otros saltos de línea.
+  var LINES = window.CHUEN_PYRAMID_LINES || DESK_LINES;
+
   var root = document.getElementById("pyramid");
   if (!root) return;
 
   var chars = [];
   var frag = document.createDocumentFragment();
 
-  LINES.forEach(function (line) {
+  var WIDTHS = window.CHUEN_PYRAMID_WIDTHS || [];
+
+  LINES.forEach(function (line, li) {
     var el = document.createElement("span");
     el.className = ("l " + line.cls).trim();
+    if (WIDTHS[li] !== undefined) el.dataset.w = String(WIDTHS[li]);
     line.s.forEach(function (seg) {
       var text = seg[0], type = seg[1];
       if (type) {
@@ -128,8 +134,41 @@
 
   if (reduce) {
     finish();
+    fitLines();
     return;
   }
+
+  // Ajuste de ancho: cada línea con data-w se estira o se abre (espacio entre letras)
+  // hasta medir data-w × FIT_MAX × ancho de la pirámide. Se recalcula al cambiar la pantalla.
+  function fitLines() {
+    var FIT_MAX = 0.92;
+    var range = document.createRange();
+    var W = root.clientWidth;
+    if (!W) return;
+    var lines = root.querySelectorAll(".l[data-w]");
+    // 1. volver al espaciado base
+    lines.forEach(function (el) {
+      el.querySelectorAll(".c, .kw, .vb").forEach(function (n) { n.style.letterSpacing = ""; });
+    });
+    // 2. medir y repartir la diferencia entre los caracteres de la línea
+    lines.forEach(function (el) {
+      var target = parseFloat(el.dataset.w) * FIT_MAX * W;
+      range.selectNodeContents(el);
+      var natural = range.getBoundingClientRect().width;
+      var n = el.textContent.length;
+      var extra = n ? (target - natural) / n : 0;
+      el.querySelectorAll(".c, .kw, .vb").forEach(function (node) {
+        var base = parseFloat(getComputedStyle(node).letterSpacing) || 0;
+        node.style.letterSpacing = (base + extra) + "px";
+      });
+    });
+  }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitLines, 150);
+  });
 
   // Completar al interactuar
   root.parentNode.addEventListener("click", finish);
@@ -139,8 +178,9 @@
 
   // Pausa breve antes de empezar, como en el video
   var start = function () { timer = setTimeout(step, START_MS); };
+  fitLines();
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(start);
+    document.fonts.ready.then(function () { fitLines(); start(); });
   } else {
     start();
   }

@@ -76,6 +76,49 @@
   <!-- ===================== SCRIPTS ===================== -->
   <!-- Encabezado, menú y redes compartidos -->
   <script src="../js/site.js" defer></script>
+  <!-- Pirámide móvil: otros saltos de línea (fuente: Piramide_Texto_Chuen_Home-Movil.pdf).
+       Debe ir antes de typing.js; typing.js la usa en lugar de la de escritorio. -->
+  <script>
+    window.CHUEN_PYRAMID_LINES = [
+      { cls: "l--wide", s: [["Había una"]] },
+      { cls: "",        s: [["vez un mono"]] },
+      { cls: "l--s",    s: [["llamado "], ["CHUEN", "kw"]] },
+      { cls: "",        s: [["que no podía mirar"]] },
+      { cls: "",        s: [["algo sin imaginar"]] },
+      { cls: "",        s: [["en qué más podría"]] },
+      { cls: "l--s",    s: [["convertirse, primero creó"]] },
+
+      { cls: "l--gap",  s: [["ESPACIOS,", "kw"], [" lugares donde"]] },
+      { cls: "",        s: [["sucedían cosas inesperadas,"]] },
+      { cls: "",        s: [["después dio forma a "], ["OBJETOS,", "kw"]] },
+      { cls: "",        s: [["útiles, hermosos y algunos que"]] },
+      { cls: "",        s: [["no servían para nada, más tarde"]] },
+      { cls: "",        s: [["descubrió el "], ["ARTE.", "kw kw--arte"], [" y comprendió que"]] },
+      { cls: "",        s: [["una forma también podía contener lo que"]] },
+      { cls: "",        s: [["no se ve, y así nacieron las "], ["HISTORIAS,", "kw"], [" de"]] },
+
+      { cls: "l--gap",  s: [["animales que se parecían sospechosamente"]] },
+      { cls: "",        s: [["a las personas, de héroes con defectos y"]] },
+      { cls: "",        s: [["mundos imposibles que, mirados de cerca, no"]] },
+      { cls: "",        s: [["eran tan distintos del nuestro, pasaron quince años,"]] },
+      { cls: "l--gap",  s: [["y Chuen descubrió que no tenía que ser una sola cosa,"]] },
+
+      { cls: "",        s: [["podía "], ["imaginar,", "vb"], [" "], ["construir,", "vb"], [" "], ["crear", "vb"], [" y "], ["contar,", "vb"], [" una y otra"]] },
+      { cls: "",        s: [["vez, porque crear no es llegar a una forma definitiva, sino"]] },
+      { cls: "",        s: [["conservar la libertad de seguir preguntando: ¿y después?"]] }
+    ];
+
+    // Ancho de cada línea como proporción de la línea más ancha (1 = 100 %), medido del PDF.
+    // typing.js ajusta el espaciado entre letras de cada línea para que mida lo mismo.
+    window.CHUEN_PYRAMID_WIDTHS = [
+      0.181, 0.181, 0.181,                 // Había una / vez un mono / llamado CHUEN
+      0.319, 0.319, 0.319, 0.319,         // que no podía mirar … convertirse, primero creó
+      0.491, 0.491, 0.491, 0.491,         // ESPACIOS … útiles, hermosos y algunos que
+      0.652, 0.652, 0.652, 0.652,         // no servían … no se ve, y así nacieron las HISTORIAS, de
+      0.830, 0.830, 0.830, 0.830,         // bloque 5 (animales … pasaron quince años): mismo ancho
+      1, 1, 1, 1                          // bloque 2 (y Chuen … ¿y después?): ancho completo, mismo ancho
+    ];
+  </script>
   <!-- Animación de la pirámide (home) -->
   <script src="../js/typing.js" defer></script>
 </body>

@@ -209,7 +209,10 @@ Cada página existe en dos versiones con el mismo nombre de archivo:
 - **Cambiar el tamaño de la ventana no redirige**: la decisión se toma al cargar.
 - **Landing nueva:** crear la versión de escritorio en la raíz y su par en `movil/` con el mismo nombre. Ambas cargan `js/device.js` (escritorio con `js/…`, móvil con `../js/…`).
 - **CSS de móvil:** `css/movil.css` se carga solo en `movil/` y va después de `styles.css` y `site.css`, así que sobrescribe. Ahí va todo lo que cambia en celular.
-- **Diferencias pendientes de diseño en `movil/index.html`:** la pirámide (`.pyramid`, `.intro`) y el menú horizontal bajo la pirámide (`[data-site-nav]`). Hoy son iguales a escritorio.
+- **Pirámide móvil:** los saltos de línea de `movil/index.html` vienen de `window.CHUEN_PYRAMID_LINES` (fuente: `Piramide_Texto_Chuen_Home-Movil.pdf`). `js/typing.js` usa esa lista si existe y, si no, la de escritorio (`DESK_LINES`). El tamaño es `min(3.4cqi, 2.1svh)` en `css/movil.css`.
+- **Anchos de línea (móvil):** `window.CHUEN_PYRAMID_WIDTHS` en `movil/index.html` guarda el ancho de cada línea como proporción de la más ancha, medido del PDF. `js/typing.js` (`fitLines`) reparte la diferencia entre letras (espaciado) para que cada línea mida `data-w × 0.92 × ancho de la pirámide`. Se recalcula al cambiar el tamaño de la ventana. Para cambiar una línea, ajusta su valor en ese arreglo.
+- **Menú bajo la pirámide en móvil:** mismo contenido que escritorio, con separadores, en `css/movil.css` (`.site-nav__list`): 9.6 px, `flex-wrap: wrap`, `max-width: 260px` para que queden 3 + 3, separadores centrados (15.4 px a cada lado). Con texto y separadores en una sola línea no cabe en 375 px; por eso pasó a dos filas.
+- **Mono, intro (A new chapter) y header:** igual que escritorio.
 - **Compartido por ambas versiones:** `js/site.js` (encabezado, menú hamburguesa, redes y datos de navegación en `SITE`), `js/typing.js` (animación) y los tokens de `styles.css`.
 
 ## Pendientes

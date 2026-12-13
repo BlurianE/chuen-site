@@ -3,3 +3,39 @@
    Se carga después de styles.css y site.css, así que sobrescribe.
    Aquí va todo lo que cambia en celular: pirámide, menú bajo la pirámide, etc.
    ========================================================= */
+
+/* ---------- Pirámide móvil ----------
+   La línea más larga de esta versión (~53 caracteres) ocupa ~90 % del ancho. */
+.pyramid,
+.mono {
+  font-size: min(3.4cqi, 2.1svh);
+}
+
+/* ---------- Menú bajo la pirámide: una sola línea, como en escritorio ---------- */
+.site-nav {
+  width: 100%;                 /* no puede ser más ancho que la pantalla */
+}
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;             /* con texto y separadores no cabe en una línea de 375 px: dos filas */
+  justify-content: center;
+  width: 100%;
+  max-width: 260px;            /* 3 secciones por fila: la cuarta no cabe en la primera */
+  margin: 0 auto;
+  row-gap: 0.3rem;
+  column-gap: 0;               /* anula el column-gap de la cuadrícula de site.css */
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+.site-nav__list li + li::before {
+  display: block;              /* anula el display:none de site.css para ≤600px */
+  width: 1px;
+  height: 0.9em;
+  margin: 0 0.45rem;           /* separadores como en escritorio */
+}
+/* El primer elemento de la segunda fila no lleva separador a la izquierda (3 + 3). */
+.site-nav__list li:nth-child(4)::before { display: none; }
+.site-nav__list a { letter-spacing: inherit; }
+.site-nav__list a {
+  padding: 0.35rem 0;
+}
