@@ -11,7 +11,7 @@
   "use strict";
 
   var SITE = {
-    brand: { text: "CHUEN", href: "./" },
+    brand: { text: "CHUEN", since: "Since 2011", href: "./" },
     sections: [
       { label: "Holasoychuen", href: "#holasoychuen" },
       { label: "Espacios",     href: "#espacios" },
@@ -54,6 +54,7 @@
     '<header class="site-header">' +
       '<a class="brand" href="' + SITE.brand.href + '" aria-label="' + SITE.brand.text + ', inicio">' +
         '<span class="brand__word">' + SITE.brand.text + '<span class="brand__reg" aria-hidden="true">®</span></span>' +
+        '<span class="brand__since">' + SITE.brand.since + '</span>' +
       '</a>' +
       '<div class="site-header__actions">' +
         '<div class="header-social">' + socialLinks("header-social__link") + '</div>' +

@@ -17,19 +17,20 @@ cambian: solo cambia la escala.
 
 ```
 ┌──────────────────────────────────────────┐
-│ CHUEN®                       f  ◎   ≡    │  header sticky: logo izq.; redes y hamburguesa der.
+│ CHUEN®                       f  ◎   ≡    │  header sticky: logo + "Since 2011" debajo; redes y hamburguesa der.
 │──────────────────────────────────────────│  separador hairline (rgba taupe 28 %)
-│                  ──                      │  .intro (escala junto con la pirámide)
-│        A   N E W   C H A P T E R         │
-│          2 0 1 1  ──  2 0 2 6            │
-│         Matter becomes meaning           │
-│                                          │
 │            Había una vez un              │
 │          mono llamado CHUEN              │  main: pirámide centrada,
 │                 …                        │  17 líneas fijas
 │  llegar a una forma definitiva, sino…    │
 │              ¿y después?                 │
 │      ART, SPACES, OBJECTS, STORIES       │  coda (aparece al terminar)
+│  HOLASOYCHUEN · ESPACIOS · … · TIENDA    │  menú horizontal (site-nav, de SITE.sections)
+│                                          │
+│                  ──                      │  .intro (debajo del menú; escala como la pirámide)
+│        A   N E W   C H A P T E R         │
+│          2 0 1 1  ──  2 0 2 6            │
+│         Matter becomes meaning           │
 │                                          │
 │  Copyright © 2026 CHUEN …                │  footer: solo copyright
 └──────────────────────────────────────────┘
@@ -89,13 +90,21 @@ Este bloque es **el mismo en todas las páginas y landings**. No se copia ni se 
 El encabezado es fijo: no se escribe con la animación.
 - `.l` (cada línea): `display: block; white-space: nowrap`. **Nunca quitar el `nowrap`**: es lo que mantiene la forma.
 
+### Mono CHUEN (arriba de la pirámide)
+
+- Archivo: `img/mono-chuen.svg` (fuente: `Mono_Chuen_Principal.svg`), con `fill="#1f1a12"` (`--ink`).
+- Markup: `<img class="mono" alt="" aria-hidden="true">` dentro de `.pyramid-frame`, antes de `.pyramid`.
+- Tamaño: `height: 6em` con la misma `font-size` que la pirámide (`.intro, .pyramid, .mono`), así escala igual.
+  Ajustar solo el `height` en `css/styles.css`.
+- Decorativo: `alt=""` y `aria-hidden`. El mensaje completo sigue en el `<p class="sr-only">`.
+
 ## Tokens
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg` | `#E3DACD` | Fondo crema |
+| `--bg` | `#F0EDE8` | Fondo beige arena (color base de la marca) |
 | `--ink` | `#1F1A12` | Texto de la pirámide, logo, nav |
-| `--blue` | `#005472` | Palabras clave, verbos, cursor, coda, hover, foco |
+| `--blue` | `#00B8C5` | Palabras clave, verbos, cursor, coda, hover, foco |
 | `--taupe` | `#6B5F4E` | Tagline, separadores, copyright |
 | `--serif` | Cormorant Garamond 500 | Logo y palabras clave (CHUEN, ESPACIOS, OBJETOS, ARTE, HISTORIAS) |
 | `--sans` | Hanken Grotesk 300–600 | Cuerpo de la pirámide, verbos (600), footer |
@@ -183,8 +192,25 @@ Interlineado de la pirámide: 1.32.
 - Botón de menú: `aria-expanded`, `aria-controls="site-menu"` y `aria-label` que cambia entre "Abrir menú" y "Cerrar menú".
 - Menú cerrado con `visibility: hidden`: sus enlaces no reciben foco.
 - Redes con `aria-label` ("Facebook", "Instagram"); el SVG es `aria-hidden`.
-- Contraste: `--ink` y `--blue` sobre `--bg` pasan AA. `--taupe` (#6B5F4E) sobre crema da 4.49:1: se queda justo abajo del 4.5:1 de AA en texto chico (copyright). Para pasar habría que oscurecerlo un poco (ej. #665A49); falta que la marca lo apruebe.
+- Contraste con la paleta nueva (#F0EDE8 / #00B8C5 ≈ 2.1:1): **el azul NO cumple AA para texto**. `--ink` sobre `--bg` sí. Revisar con la marca un azul más oscuro para texto (las palabras clave y la coda). `--taupe` (#6B5F4E) sobre crema da 4.49:1: se queda justo abajo del 4.5:1 de AA en texto chico (copyright). Para pasar habría que oscurecerlo un poco (ej. #665A49); falta que la marca lo apruebe.
 - `lang="en"` en las frases en inglés (tagline y coda).
+
+## Versiones: escritorio y móvil
+
+Cada página existe en dos versiones con el mismo nombre de archivo:
+
+| Versión | Archivo | Para |
+|---|---|---|
+| Escritorio | `index.html` (raíz) | Escritorio y tableta (≥ 768 px) |
+| Móvil | `movil/index.html` | Celular (iPhone, Android o < 768 px) |
+
+- **Detección:** `js/device.js`, cargado en el `<head>` de cada página antes que nada. Si el dispositivo no coincide con la carpeta, redirige con `location.replace` (sin botón "atrás" hacia la versión equivocada) y conserva la query y el hash.
+- **Forzar una versión:** `?vista=movil` o `?vista=desk`. Sirve para revisar cada versión desde el escritorio.
+- **Cambiar el tamaño de la ventana no redirige**: la decisión se toma al cargar.
+- **Landing nueva:** crear la versión de escritorio en la raíz y su par en `movil/` con el mismo nombre. Ambas cargan `js/device.js` (escritorio con `js/…`, móvil con `../js/…`).
+- **CSS de móvil:** `css/movil.css` se carga solo en `movil/` y va después de `styles.css` y `site.css`, así que sobrescribe. Ahí va todo lo que cambia en celular.
+- **Diferencias pendientes de diseño en `movil/index.html`:** la pirámide (`.pyramid`, `.intro`) y el menú horizontal bajo la pirámide (`[data-site-nav]`). Hoy son iguales a escritorio.
+- **Compartido por ambas versiones:** `js/site.js` (encabezado, menú hamburguesa, redes y datos de navegación en `SITE`), `js/typing.js` (animación) y los tokens de `styles.css`.
 
 ## Pendientes
 

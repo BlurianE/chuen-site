@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHUEN · Diseño y arte de México</title>
+  <meta name="description" content="Había una vez un mono llamado CHUEN que no podía mirar algo sin imaginar en qué más podría convertirse. Espacios, objetos, arte e historias.">
+  <meta name="theme-color" content="#f0ede8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <!-- DETECCIÓN: escritorio → versión de escritorio (debe ir primero, síncrono) -->
+  <script src="../js/device.js"></script>
+  <!-- ESTILOS: tokens y home (css/styles.css), componente compartido (css/site.css), ajustes móviles (css/movil.css) -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/movil.css">
+</head>
+<body>
+  <a class="skip" href="#historia">Ir al contenido</a>
+
+  <!-- ===================== SECCIÓN: ENCABEZADO ===================== -->
+  <!-- Compartido en todas las páginas. Se genera con js/site.js (datos en SITE). -->
+  <div data-site-header></div>
+
+  <main id="historia" class="stage">
+
+    <!-- ===================== SECCIÓN: HOME MÓVIL · TEXTO PARA LECTORES ===================== -->
+    <!-- Texto completo para lectores de pantalla y buscadores (no es visible) -->
+    <p class="sr-only">
+      Había una vez un mono llamado CHUEN que no podía mirar algo sin imaginar en qué más podría convertirse.
+      Primero creó ESPACIOS, lugares donde sucedían cosas inesperadas, después dio forma a OBJETOS, útiles, hermosos
+      y algunos que no servían para nada, más tarde descubrió el ARTE, y comprendió que una forma también podía contener
+      lo que no se ve, y así nacieron las HISTORIAS, de animales que se parecían sospechosamente a las personas, de héroes
+      con defectos y mundos imposibles que, mirados de cerca, no eran tan distintos del nuestro, pasaron quince años, y Chuen
+      descubrió que no tenía que ser una sola cosa, podía imaginar, construir, crear y contar, una y otra vez, porque crear
+      no es llegar a una forma definitiva, sino conservar la libertad de seguir preguntando: ¿y después?
+    </p>
+
+    <!-- ===================== SECCIÓN: HOME MÓVIL · PIRÁMIDE ===================== -->
+    <!-- Versión móvil: pendiente de diseño. Por ahora es igual a la de escritorio. -->
+    <div class="pyramid-frame">
+
+      <!-- ---- Sub-sección: mono CHUEN, arriba de la pirámide (escala con ella) ---- -->
+      <img class="mono" src="../img/mono-chuen.svg" alt="" aria-hidden="true" width="78" height="140">
+
+      <!-- ---- Sub-sección: pirámide animada (la escribe js/typing.js) ---- -->
+      <!-- Sin JS se muestra el texto completo (ver <noscript>). -->
+      <div class="pyramid" id="pyramid" aria-hidden="true"></div>
+      <noscript><style>.pyramid{display:none}.sr-only{position:static;width:auto;height:auto;clip:auto;margin:0;max-width:40rem;text-align:center;line-height:1.6}</style></noscript>
+    </div>
+
+    <!-- ---- Sub-sección: coda (aparece al terminar la animación) ---- -->
+    <p class="coda" id="coda" lang="en">Art, spaces, objects, stories</p>
+
+    <!-- ---- Sub-sección: menú horizontal de secciones (bajo la pirámide) ---- -->
+    <!-- Versión móvil: pendiente de diseño. Se genera con js/site.js desde SITE.sections -->
+    <div data-site-nav></div>
+
+    <!-- ---- Sub-sección: encabezado (A new chapter · años · tagline), debajo del menú ---- -->
+    <div class="pyramid-frame intro-frame">
+      <div class="intro">
+        <h1 class="chapter" lang="en">A new chapter</h1>
+        <p class="years"><span>2011</span><span class="years__rule" aria-hidden="true"></span><span>2026</span></p>
+        <p class="tagline" lang="en">Matter becomes meaning</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== SECCIÓN: FOOTER ===================== -->
+  <footer class="site-footer">
+    <!-- ---- Sub-sección: copyright ---- -->
+    <p class="legal">Copyright © 2026 CHUEN Diseño y Arte de México - Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <!-- Encabezado, menú y redes compartidos -->
+  <script src="../js/site.js" defer></script>
+  <!-- Animación de la pirámide (home) -->
+  <script src="../js/typing.js" defer></script>
+</body>
+</html>
