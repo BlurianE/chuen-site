@@ -50,7 +50,17 @@
   var chars = [];
   var frag = document.createDocumentFragment();
 
-  var WIDTHS = window.CHUEN_PYRAMID_WIDTHS || [];
+  // Anchos de escritorio, medidos de la referencia de alineación (1 = línea más ancha).
+  // Cada grupo de líneas comparte ancho: 1–2 · 3–5 · 6–8 · 9–11 · 12–14 · 15–16 · 17.
+  var DESK_WIDTHS = [
+    0.22, 0.22, 0.305, 0.305, 0.31,
+    0.548, 0.548, 0.548,
+    0.753, 0.753, 0.753,
+    0.887, 0.887, 0.887,
+    1, 1,
+    0.162
+  ];
+  var WIDTHS = window.CHUEN_PYRAMID_LINES ? (window.CHUEN_PYRAMID_WIDTHS || []) : DESK_WIDTHS;
 
   LINES.forEach(function (line, li) {
     var el = document.createElement("span");
