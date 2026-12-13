@@ -59,8 +59,11 @@ a { color: inherit; }
   gap: clamp(0.75rem, 2vh, 1.5rem);
 }
 
+/* El ancho también se limita por altura (82svh). Así la letra nunca cae en el tope
+   de 2.1svh mientras el ancho sigue fijo: sin eso, en pantallas grandes la
+   fuente se encogía y el ajuste de línea separaba las letras. */
 .pyramid-frame {
-  width: min(100%, var(--pyr-max));
+  width: min(100%, var(--pyr-max), 82svh);
   container-type: inline-size;
 }
 
