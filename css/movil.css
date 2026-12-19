@@ -13,10 +13,10 @@
 
 /* ---------- "llamado CHUEN": un poco más chico para que sus letras no se empalmen ---------- */
 .pyramid .l--xs {
-  font-size: 0.66em;           /* más chico: el ajuste de ancho deja más espacio entre letras */
+  font-size: 0.58em;           /* más chico para que el renglón quepa en su grupo */
 }
 .pyramid .l--xs .c {
-  letter-spacing: 0.1em;       /* "llamado" con más aire; CHUEN (.kw) no cambia */
+  letter-spacing: 0.05em;      /* "llamado" con algo de aire; CHUEN (.kw) no cambia */
 }
 
 /* ---------- Menú bajo la pirámide: una sola línea, como en escritorio ---------- */
