@@ -11,6 +11,14 @@
   font-size: min(3.4cqi, 2.1svh);
 }
 
+/* ---------- "llamado CHUEN": un poco más chico para que sus letras no se empalmen ---------- */
+.pyramid .l--xs {
+  font-size: 0.66em;           /* más chico: el ajuste de ancho deja más espacio entre letras */
+}
+.pyramid .l--xs .c {
+  letter-spacing: 0.1em;       /* "llamado" con más aire; CHUEN (.kw) no cambia */
+}
+
 /* ---------- Menú bajo la pirámide: una sola línea, como en escritorio ---------- */
 .site-nav {
   width: 100%;                 /* no puede ser más ancho que la pantalla */

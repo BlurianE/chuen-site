@@ -166,7 +166,8 @@
       range.selectNodeContents(el);
       var natural = range.getBoundingClientRect().width;
       var n = el.textContent.length;
-      var extra = n ? (target - natural) / n : 0;
+      // Nunca menos de 0: un espacio negativo empalma las letras.
+      var extra = n ? Math.max(0, (target - natural) / n) : 0;
       el.querySelectorAll(".c, .kw, .vb").forEach(function (node) {
         var base = parseFloat(getComputedStyle(node).letterSpacing) || 0;
         node.style.letterSpacing = (base + extra) + "px";
